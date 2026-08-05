@@ -1,0 +1,118 @@
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 54px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 50%, rgba(20, 50, 120, 0.14) 0%, rgba(7, 10, 18, 0) 70%);
+}
+
+.marquee__rail {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee:hover .marquee__rail {
+  animation-play-state: paused;
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 96px;
+  padding-right: 96px;
+}
+
+.marquee__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: brightness(0.92) saturate(0.9);
+  opacity: 0.86;
+  transition: filter 0.4s var(--ease), opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.marquee__item:hover {
+  filter: brightness(1.15) saturate(1);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.marquee__item img {
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.marquee__fade--left {
+  left: 0;
+  background: linear-gradient(90deg, var(--void) 0%, rgba(7, 10, 18, 0) 100%);
+}
+
+.marquee__fade--right {
+  right: 0;
+  background: linear-gradient(270deg, var(--void) 0%, rgba(7, 10, 18, 0) 100%);
+}
+
+.marquee__sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 26%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(190, 220, 255, 0.18) 42%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(190, 220, 255, 0.18) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mix-blend-mode: screen;
+  animation: sheen-sweep 7s ease-in-out infinite;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    left: -40%;
+  }
+  55% {
+    left: 115%;
+  }
+  100% {
+    left: 115%;
+  }
+}
+
+@media (max-width: 640px) {
+  .marquee__track {
+    gap: 56px;
+    padding-right: 56px;
+  }
+  .marquee__item img {
+    max-width: 130px;
+  }
+}

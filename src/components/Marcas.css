@@ -1,0 +1,24 @@
+.marcas {
+  background: var(--panel);
+  padding-bottom: 100px;
+  border-bottom: 1px solid var(--line);
+}
+
+.marcas__head {
+  max-width: 720px;
+  margin-bottom: 60px;
+}
+
+.marcas__title {
+  margin-top: 16px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.marcas__lede {
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 300;
+}

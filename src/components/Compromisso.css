@@ -1,0 +1,50 @@
+.compromisso {
+  background: linear-gradient(165deg, var(--panel) 0%, var(--midnight-deep) 65%, var(--midnight) 130%);
+  border-bottom: 1px solid var(--line);
+}
+
+.compromisso__head {
+  max-width: 640px;
+  margin-bottom: 64px;
+}
+
+.compromisso__title {
+  margin-top: 16px;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.compromisso__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.cm-row__bar {
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-soft), transparent);
+  margin-bottom: 22px;
+}
+
+.cm-row__title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.cm-row__text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+
+@media (max-width: 860px) {
+  .compromisso__list {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

@@ -1,0 +1,105 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--void);
+  --scroll: 0;
+}
+
+.hero__bg-wrap {
+  position: absolute;
+  inset: -30px;
+  overflow: hidden;
+}
+
+.hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(0.85) brightness(0.62) contrast(1.05);
+  transition: filter 0.6s var(--ease);
+  will-change: transform;
+  transform: scale(1.08);
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(10, 20, 48, 0.15) 0%, rgba(7, 10, 18, 0.55) 55%, rgba(7, 10, 18, 0.92) 100%),
+    linear-gradient(180deg, rgba(7, 10, 18, 0.35) 0%, rgba(7, 10, 18, 0.15) 30%, rgba(7, 10, 18, 0.55) 78%, var(--void) 100%);
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 180px 40px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.hero__logo-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(calc(var(--scroll) * 60px));
+  opacity: calc(1 - var(--scroll) * 1.15);
+}
+
+.hero__logo {
+  position: relative;
+  width: min(46vw, 430px);
+  min-width: 220px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 90px rgba(85, 145, 255, 0.2));
+  --shine-x: 50%;
+  --shine-y: 50%;
+}
+
+.hero__logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+}
+
+.hero__logo-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--shine-x) var(--shine-y),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(200, 225, 255, 0.35) 16%,
+    rgba(255, 255, 255, 0) 42%
+  );
+  mix-blend-mode: color-dodge;
+  -webkit-mask-image: url("../assets/logo-aa.webp");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-image: url("../assets/logo-aa.webp");
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
+
+.hero__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(7, 10, 18, 0) 0%, var(--void) 100%);
+}
+
+@media (max-width: 640px) {
+  .hero__logo {
+    width: min(64vw, 300px);
+  }
+}
